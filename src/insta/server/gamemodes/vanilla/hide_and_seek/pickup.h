@@ -18,7 +18,7 @@ public:
 	int Type() const { return m_Type; }
 	int Subtype() const { return m_Subtype; }
 
-	bool MarkedForDestroy() {return m_MarkedForDestroy;};
+	bool MarkedForDestroy() { return m_MarkedForDestroy; }
 
 private:
 	int m_Type;

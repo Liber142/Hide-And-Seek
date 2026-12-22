@@ -1,13 +1,12 @@
 #include "pickup.h"
 
-#include <game/server/entities/character.h>
-#include <game/server/entities/pickup.h>
-
 #include <generated/protocol.h>
 
 #include <game/client/pickup_data.h>
 #include <game/collision.h>
 #include <game/mapitems.h>
+#include <game/server/entities/character.h>
+#include <game/server/entities/pickup.h>
 
 static constexpr int PICKUP_PHYSICS_RADIUS = 14;
 
@@ -20,7 +19,6 @@ void CHideAndSeekPickup::Reset()
 {
 	m_MarkedForDestroy = true;
 }
-
 
 void CHideAndSeekPickup::Tick()
 {
