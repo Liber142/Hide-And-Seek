@@ -18,7 +18,6 @@ void CHideAndSeekPickup::Reset()
 	m_MarkedForDestroy = true;
 }
 
-
 void CHideAndSeekPickup::Tick()
 {
 	if(m_Taken)
