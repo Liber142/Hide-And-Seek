@@ -8,8 +8,8 @@
 #include <algorithm>
 
 CBaseSkill::CBaseSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, int Ammo) :
-	m_Player(Player),
 	m_Weapon(Weapon),
+	m_Player(Player),
 	m_CooldownSeconds(CooldownSeconds),
 	m_Ammo(Ammo)
 {
