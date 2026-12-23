@@ -28,7 +28,7 @@ CGameControllerHideAndSeek::CGameControllerHideAndSeek(
 	m_pGameType = "h&s";
 	m_DefaultWeapon = WEAPON_GUN;
 
-	m_GameState = WAITING;
+	m_HideAndSeekGameState = WAITING;
 
 	m_pStatsTable = "hide_and_seek";
 	m_pExtraColumns = nullptr; // new CHideAndSeekColumns();
@@ -52,7 +52,7 @@ void CGameControllerHideAndSeek::OnCharacterSpawn(class CCharacter *pChr)
 	if(pChr->GetPlayer())
 		ResetSkills(pChr->GetPlayer());
 
-	if(m_GameState == RUNNING)
+	if(m_HideAndSeekGameState == RUNNING)
 	{
 		pChr->Pause(true);
 		if(pChr->GetPlayer())
@@ -99,7 +99,7 @@ void CGameControllerHideAndSeek::Tick()
 		pChr->SetArmor(static_cast<int>(Progress * 10.0f));
 	}
 
-	if(m_GameState == WAITING)
+	if(m_HideAndSeekGameState == WAITING)
 	{
 		int CountPlayer = 0;
 		for(const CPlayer *pPlayer : GameServer()->m_apPlayers)
@@ -109,10 +109,10 @@ void CGameControllerHideAndSeek::Tick()
 		if(CountPlayer > 1)
 		{
 			m_StartStartingTick = Server()->Tick();
-			m_GameState = STARTING;
+			m_HideAndSeekGameState = STARTING;
 		}
 	}
-	if(m_GameState == STARTING)
+	if(m_HideAndSeekGameState == STARTING)
 	{
 		if(((Server()->Tick() - m_StartStartingTick) * Server()->TickSpeed()) >= m_StartingTime)
 		{
@@ -120,10 +120,10 @@ void CGameControllerHideAndSeek::Tick()
 
 			KillAllPlayers();
 			m_StartCountingTick = Server()->Tick();
-			m_GameState = COUNTING;
+			m_HideAndSeekGameState = COUNTING;
 		}
 	}
-	if(m_GameState == COUNTING)
+	if(m_HideAndSeekGameState == COUNTING)
 	{
 		for(const int &SeekerId : m_vSeekerIds)
 		{
@@ -145,23 +145,23 @@ void CGameControllerHideAndSeek::Tick()
 					pSeaker->GetCharacter()->SetDeepFrozen(false);
 			}
 			m_StartRoundTick = Server()->Tick();
-			m_GameState = RUNNING;
+			m_HideAndSeekGameState = RUNNING;
 		}
 	}
-	if(m_GameState == RUNNING)
+	if(m_HideAndSeekGameState == RUNNING)
 	{
 		HidePlayers();
 
 		if(DoEndRound())
 		{
 			EndRound();
-			m_GameState = ENDING;
+			m_HideAndSeekGameState = ENDING;
 		}
 	}
-	if(m_GameState == ENDING)
+	if(m_HideAndSeekGameState == ENDING)
 	{
 		m_StartStartingTick = Server()->Tick();
-		m_GameState = WAITING;
+		m_HideAndSeekGameState = WAITING;
 	}
 
 	m_CurTime = Server()->Tick() / Server()->TickSpeed();
@@ -172,10 +172,10 @@ void CGameControllerHideAndSeek::Tick()
 
 void CGameControllerHideAndSeek::DisplayBroadcast()
 {
-	if(m_GameState == WAITING)
+	if(m_HideAndSeekGameState == WAITING)
 		GameServer()->SendBroadcast("Waiting others                                                                                                        ", -1);
 	int Seconds;
-	switch(m_GameState)
+	switch(m_HideAndSeekGameState)
 	{
 	case STARTING:
 		Seconds = m_StartingTime - (Server()->Tick() - m_StartStartingTick) / Server()->TickSpeed();
@@ -198,7 +198,7 @@ void CGameControllerHideAndSeek::DisplayBroadcast()
 		str_format(Sec, sizeof(Sec), (S < 10) ? "0%d" : "%d", S);
 		str_format(Min, sizeof(Min), (M < 10) ? "0%d" : "%d", M);
 		str_format(aTimer, sizeof(aTimer), "%s:%s                                                                                                        ", Min, Sec);
-		switch(m_GameState)
+		switch(m_HideAndSeekGameState)
 		{
 		case STARTING: str_format(aBuf, sizeof(aBuf), "Starting %s", aTimer); break;
 		case COUNTING: str_format(aBuf, sizeof(aBuf), "Hide!! %s", aTimer); break;
@@ -276,21 +276,21 @@ void CGameControllerHideAndSeek::HidePlayers()
 		if(!pPlayer || !pPlayer->GetCharacter())
 			continue;
 
-		auto Hide = [pPlayer](bool Hide) {
+		auto DoHide = [pPlayer](bool Hide) {
 			pPlayer->GetCharacter()->SetCollisionDisabled(Hide);
 			pPlayer->m_Hidden = Hide;
 		};
 
 		if(pPlayer->m_HideTime > 0)
 		{
-			Hide(true);
+			DoHide(true);
 			pPlayer->m_HideTime--;
 		}
 		else
-			Hide(false);
+			DoHide(false);
 
 		if(IsHookedByOther(pPlayer))
-			Hide(false);
+			DoHide(false);
 	}
 }
 
@@ -375,7 +375,7 @@ bool CGameControllerHideAndSeek::SkipDamage(
 	int Dmg, int From, int Weapon, const CCharacter *pCharacter, bool &ApplyForce)
 {
 	const CPlayer *pPlayer = GetPlayerOrNullptr(From);
-	if(m_GameState == RUNNING || m_GameState == COUNTING)
+	if(m_HideAndSeekGameState == RUNNING || m_HideAndSeekGameState == COUNTING)
 	{
 		if(pPlayer && !pPlayer->m_Seeker && pCharacter->GetPlayer() && !pCharacter->GetPlayer()->m_Seeker && Weapon == WEAPON_HAMMER)
 		{
@@ -442,7 +442,7 @@ bool CGameControllerHideAndSeek::ForceNetworkClipping(
 		if(!pPlayer)
 			return CallParent();
 
-		if(m_GameState == COUNTING && pPlayer->m_Seeker && !pChr->GetPlayer()->m_Seeker)
+		if(m_HideAndSeekGameState == COUNTING && pPlayer->m_Seeker && !pChr->GetPlayer()->m_Seeker)
 		{
 			return true;
 		}

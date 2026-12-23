@@ -18,7 +18,7 @@ public:
 		RUNNING,
 		ENDING,
 		NUM_STATES
-	} m_GameState;
+	} m_HideAndSeekGameState;
 
 	CGameControllerHideAndSeek(CGameContext *pGameServer);
 	~CGameControllerHideAndSeek() override;
