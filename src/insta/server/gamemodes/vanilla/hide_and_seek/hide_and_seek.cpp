@@ -120,6 +120,7 @@ void CGameControllerHideAndSeek::Tick()
 
 			KillAllPlayers();
 			m_StartCountingTick = Server()->Tick();
+
 			m_HideAndSeekGameState = COUNTING;
 		}
 	}
