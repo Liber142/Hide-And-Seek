@@ -37,6 +37,10 @@ Below is a list of all the settings that were added in ddnet-insta.
 ## ddnet-insta configs
 
 + `sv_gametype` Game type (gctf, ictf, gdm, idm, gtdm, itdm, ctf, dm, tdm, zcatch, bolofng, solofng, boomfng, fng)
++ `sv_num_seeker` Number a seekers in game
++ `sv_round_time` How many time in seconds play one round
++ `sv_counting_time` How many time in seconds seeker count before start seek
++ `sv_ability_cool_down` How many time in seconds ability will be restore
 + `sv_spectator_votes` Allow spectators to vote
 + `sv_spectator_votes_sixup` Allow 0.7 players to vote as spec if sv_spectator_vote is 1 (hacky dead spec)
 + `sv_bang_commands` chat cmds like !1vs1 -1=fully gone 0=off with error 1=read only no votes 2=all commands
@@ -167,6 +171,8 @@ Below is a list of all the settings that were added in ddnet-insta.
 + `sv_ssh` Enable the ssh server for the remote console
 + `sv_ssh_port` The port the ssh server for the remote console will listen on
 + `sv_ssh_password_authentication` Use 0 to disable clear text passwords and allow only ssh keys to login
++ `sv_seeker_skin` Skin name for seeker
++ `sv_hidden_skin` Skin name for hidden player
 + `sv_spawn_weapons` possible values: grenade, laser
 + `sv_zcatch_colors` Color scheme for zCatch options: teetime, savander
 + `sv_display_score` values: points, round_points, spree, current_spree, win_points, wins, kills, round_kills
