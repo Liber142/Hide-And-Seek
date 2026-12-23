@@ -119,7 +119,7 @@ void CGameControllerHideAndSeek::Tick()
 			MakeRandomSeeker(Config()->m_SvNumSeekers);
 
 			KillAllPlayers();
-			m_StartCountigTick = Server()->Tick();
+			m_StartCountingTick = Server()->Tick();
 			m_GameState = COUNTING;
 		}
 	}
@@ -136,7 +136,7 @@ void CGameControllerHideAndSeek::Tick()
 
 		HidePlayers();
 
-		if((Server()->Tick() - m_StartCountigTick) / Server()->TickSpeed() >= Config()->m_SvCountingTime)
+		if((Server()->Tick() - m_StartCountingTick) / Server()->TickSpeed() >= Config()->m_SvCountingTime)
 		{
 			for(const int &SeekerId : m_vSeekerIds)
 			{
@@ -181,7 +181,7 @@ void CGameControllerHideAndSeek::DisplayBroadcast()
 		Seconds = m_StartingTime - (Server()->Tick() - m_StartStartingTick) / Server()->TickSpeed();
 		break;
 	case COUNTING:
-		Seconds = Config()->m_SvCountingTime - (Server()->Tick() - m_StartCountigTick) / Server()->TickSpeed();
+		Seconds = Config()->m_SvCountingTime - (Server()->Tick() - m_StartCountingTick) / Server()->TickSpeed();
 		break;
 	case RUNNING:
 		Seconds = Config()->m_SvRoundTime - (Server()->Tick() - m_StartRoundTick) / Server()->TickSpeed();
