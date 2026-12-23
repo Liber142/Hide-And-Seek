@@ -15,15 +15,12 @@ public:
 	void TickPaused() override;
 	void Snap(int SnappingClient) override;
 
-	int Type() const { return m_Type; }
-	int Subtype() const { return m_Subtype; }
-
 	bool MarkedForDestroy() { return m_MarkedForDestroy; }
 
+	void Respawn() { m_Taken = false; }
+
 private:
-	int m_Type;
-	int m_Subtype;
-	int m_Flags;
+	bool m_Taken = false;
 };
 
 #endif
