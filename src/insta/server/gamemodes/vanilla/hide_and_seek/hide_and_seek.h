@@ -49,7 +49,7 @@ private:
 	int m_StartStartingTick;
 	int m_StartingTime; // TODO: Move in to Config();
 
-	int m_StartCountigTick;
+	int m_StartCountingTick;
 
 	int m_StartRoundTick;
 	void StartRound() override;
