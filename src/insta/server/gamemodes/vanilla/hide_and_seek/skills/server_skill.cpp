@@ -10,6 +10,7 @@
 
 #include <insta/server/gamemodes/vanilla/hide_and_seek/pickup.h>
 
+#include <queue>
 #include <random>
 
 CServerSkill::CServerSkill(CGameContext *pGameServer, int CooldownSeconds, int Weapon) :
@@ -68,7 +69,7 @@ void CServerSkill::FindSpawnPositions()
 	const int W = pCol->GetWidth();
 	const int H = pCol->GetHeight();
 	std::vector<bool> vVisited(W * H, false);
-	std::vector<int> vQueue;
+	std::queue<int> Queue;
 
 	auto Add = [&](int x, int y) {
 		if(x < 0 || y < 0 || x >= W || y >= H || vVisited[y * W + x])
@@ -78,20 +79,24 @@ void CServerSkill::FindSpawnPositions()
 			pCol->GetTileIndex(Index) == TILE_DEATH || pCol->GetFrontTileIndex(Index) == TILE_DEATH)
 			return;
 		vVisited[Index] = true;
-		vQueue.push_back(Index);
+		Queue.push(Index);
 	};
 
 	auto IsSpawn = [](int Entity) { return Entity >= ENTITY_SPAWN && Entity <= ENTITY_SPAWN_BLUE; };
 	for(int y = 0; y < H; y++)
+	{
 		for(int x = 0; x < W; x++)
 		{
 			if(IsSpawn(pCol->Entity(x, y, LAYER_GAME)) || IsSpawn(pCol->GetFrontTileIndex(y * W + x) - ENTITY_OFFSET))
 				Add(x, y);
 		}
+	}
 
-	for(size_t i = 0; i < vQueue.size(); i++)
+	while(!Queue.empty())
 	{
-		const int Index = vQueue[i];
+		const int Index = Queue.front();
+		Queue.pop();
+
 		const int X = Index % W;
 		const int Y = Index / W;
 
