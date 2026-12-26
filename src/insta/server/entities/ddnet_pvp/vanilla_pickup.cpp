@@ -90,7 +90,6 @@ void CVanillaPickup::Tick()
 				if(pChr->GetWeaponAmmo(m_Subtype) < 10)
 				{
 					pChr->GiveWeapon(m_Subtype, false, 10);
-					GameServer()->m_pController->OnWeaponPickup(*pChr, m_Subtype);
 
 					if(m_Subtype == WEAPON_GRENADE)
 						GameServer()->CreateSound(m_Pos, SOUND_PICKUP_GRENADE, pChr->TeamMask());
