@@ -20,7 +20,6 @@ public:
 	void Respawn() { m_Taken = false; }
 
 private:
-	int m_Type;
 	int m_SubType;
 	bool m_Taken = false;
 };

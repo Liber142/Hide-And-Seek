@@ -7,14 +7,12 @@
 #include <game/mapitems.h>
 #include <game/server/entities/character.h>
 #include <game/server/entities/pickup.h>
-
-#include <game/server/player.h>
 #include <game/server/gamecontext.h>
 #include <game/server/gamecontroller.h>
+#include <game/server/player.h>
 
 CHideAndSeekPickup::CHideAndSeekPickup(CGameWorld *pGameWorld, int Type, int SubType, int Layer, int Number, int Flags) :
 	CPickup(pGameWorld, Type, SubType, Layer, Number, Flags),
-	m_Type(Type),
 	m_SubType(SubType)
 {
 }
@@ -43,7 +41,6 @@ void CHideAndSeekPickup::Tick()
 		if(pPlayer == nullptr)
 			return;
 
-		
 		if(m_SubType == WEAPON_LASER && !pPlayer->m_Seeker)
 			return;
 		if(m_SubType == WEAPON_SHOTGUN && pPlayer->m_Seeker)
