@@ -1,5 +1,6 @@
 #include "hide_and_seek.h"
 
+#include "skills/server_skill.h"
 #include "skills/skills.h"
 
 #include <base/str.h>
@@ -8,6 +9,7 @@
 
 #include <game/mapitems.h>
 #include <game/server/entities/character.h>
+#include <game/server/entities/pickup.h>
 #include <game/server/gamecontext.h>
 #include <game/server/player.h>
 
@@ -37,6 +39,10 @@ CGameControllerHideAndSeek::CGameControllerHideAndSeek(
 	//	m_pSqlStats->CreateTable(m_pStatsTable);
 
 	m_StartingTime = 10;
+
+	m_apServerSkills[WEAPON_GRENADE] = std::make_unique<CServerSkill>(pGameServer, Config()->m_SvPickupsCooldown, WEAPON_GRENADE);
+	m_apServerSkills[WEAPON_LASER] = std::make_unique<CServerSkill>(pGameServer, Config()->m_SvPickupsCooldown, WEAPON_LASER);
+	m_apServerSkills[WEAPON_SHOTGUN] = std::make_unique<CServerSkill>(pGameServer, Config()->m_SvPickupsCooldown, WEAPON_SHOTGUN);
 }
 
 CGameControllerHideAndSeek::~CGameControllerHideAndSeek() = default;
@@ -152,6 +158,12 @@ void CGameControllerHideAndSeek::Tick()
 	if(m_HideAndSeekGameState == RUNNING)
 	{
 		HidePlayers();
+
+		for(auto &pServerSkill : m_apServerSkills)
+		{
+			if(pServerSkill)
+				pServerSkill->OnActivate();
+		}
 
 		if(DoEndRound())
 		{
