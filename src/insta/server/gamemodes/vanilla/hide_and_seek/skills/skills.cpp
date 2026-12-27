@@ -139,11 +139,7 @@ CGrenadeSkill::CGrenadeSkill(CCharacter *pCharacter, int CooldownSeconds, int We
 
 CBaseSkill::EActivation CGrenadeSkill::Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos)
 {
-	GameServer()->CreateDamageInd(m_pCharacter->GetPos(), 0, 5);
-	GameServer()->CreateDamageInd(m_pCharacter->GetPos(), 90 * (pi / 180), 5);
-	GameServer()->CreateDamageInd(m_pCharacter->GetPos(), 180 * (pi / 180), 5);
-	GameServer()->CreateDamageInd(m_pCharacter->GetPos(), 270 * (pi / 180), 5);
-	return EActivation::KEEP_SHOT;
+	return EActivation::IGNORED;
 }
 
 void CGrenadeSkill::Update()
@@ -152,9 +148,12 @@ void CGrenadeSkill::Update()
 
 bool CGrenadeSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From)
 {
-	GameServer()->CreateDamageInd(m_pCharacter->GetPos(), 0, 5);
-	GameServer()->CreateDamageInd(m_pCharacter->GetPos(), 90 * (pi / 180), 5);
-	GameServer()->CreateDamageInd(m_pCharacter->GetPos(), 180 * (pi / 180), 5);
-	GameServer()->CreateDamageInd(m_pCharacter->GetPos(), 270 * (pi / 180), 5);
-	return false;
+	CCharacter *pDamager = GameServer()->m_apPlayers[From]->GetCharacter();
+	CCharacter *pVictim = m_pCharacter;
+	if(pDamager && pVictim && pDamager->IsSeeker() != pVictim->IsSeeker())
+	{
+		pVictim->Freeze(3);
+	}
+
+	return true;
 }
