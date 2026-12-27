@@ -3,6 +3,8 @@
 
 #include <base/vmath.h>
 
+#include <generated/protocol.h>
+
 class CCharacter;
 
 class ISkill
@@ -15,6 +17,14 @@ public:
 	virtual bool OnFireWeapon(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) = 0;
 	virtual void OnTick() = 0;
 	virtual bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &Character) = 0;
+
+	// hooks for every character, not only the owner of the skill
+	virtual void OnAnyCharacterSpawn(CCharacter &Character) {}
+	virtual void OnAnyCharacterTick(CCharacter &Character) {}
+	virtual int OverrideTuneZone(CCharacter &Character, int MapZone) { return MapZone; }
+	virtual void SnapDDNetCharacter(CCharacter &Character, CNetObj_DDNetCharacter &Obj) {}
+	// called before the skill is destroyed
+	virtual void OnRemove() {}
 
 	virtual float CooldownProgress(int Tick) const = 0;
 	virtual bool IsExpired() const = 0;

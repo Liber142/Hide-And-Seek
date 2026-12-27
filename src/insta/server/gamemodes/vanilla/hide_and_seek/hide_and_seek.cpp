@@ -62,6 +62,17 @@ void CGameControllerHideAndSeek::OnCharacterSpawn(class CCharacter *pChr)
 	pChr->GiveSkill(WEAPON_HAMMER, new CHammerSkill(pChr, -1, WEAPON_HAMMER));
 	pChr->GiveSkill(WEAPON_GRENADE, new CGrenadeSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_GRENADE, 1));
 
+	for(CSkillSet &SkillSet : m_aSkillSets)
+		SkillSet.OnAnyCharacterSpawn(*pChr);
+
+	CPlayer *pPlayer = pChr->GetPlayer();
+	if(pPlayer && pPlayer->m_Seeker)
+	{
+		CSkillSet &SkillSet = m_aSkillSets[pPlayer->GetCid()];
+		SkillSet.Give<CShotgunSkill>(*pPlayer, WEAPON_SHOTGUN, 0);
+		pChr->GiveWeapon(WEAPON_SHOTGUN, false, -1);
+	}
+
 	if(m_HideAndSeekGameState == RUNNING)
 	{
 		pChr->Pause(true);
@@ -558,6 +569,22 @@ void CGameControllerHideAndSeek::MakeRandomSeeker(int Count)
 		m_vSeekerIds.push_back(aPlayingIds[i]);
 		m_vLastSeekersIds.push_back(aPlayingIds[i]);
 	}
+}
+
+int CGameControllerHideAndSeek::OverrideTuneZone(CCharacter *pChr, int MapZone)
+{
+	for(CSkillSet &SkillSet : m_aSkillSets)
+		MapZone = SkillSet.OverrideTuneZone(*pChr, MapZone);
+
+	return CGameControllerDDRace::OverrideTuneZone(pChr, MapZone);
+}
+
+void CGameControllerHideAndSeek::SnapDDNetCharacter(int SnappingClient, CCharacter *pChr, CNetObj_DDNetCharacter *pDDNetCharacter)
+{
+	CGameControllerDDRace::SnapDDNetCharacter(SnappingClient, pChr, pDDNetCharacter);
+
+	for(CSkillSet &SkillSet : m_aSkillSets)
+		SkillSet.SnapDDNetCharacter(*pChr, *pDDNetCharacter);
 }
 
 REGISTER_GAMEMODE(hide_and_seek, CGameControllerHideAndSeek(pGameServer));
