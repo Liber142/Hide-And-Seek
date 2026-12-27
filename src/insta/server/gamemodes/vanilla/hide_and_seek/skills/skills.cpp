@@ -4,6 +4,7 @@
 #include <base/vmath.h>
 
 #include <engine/server.h>
+#include <engine/shared/config.h>
 
 #include <game/server/entities/character.h>
 #include <game/server/gamecontext.h>
@@ -152,7 +153,7 @@ bool CGrenadeSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From)
 	CCharacter *pVictim = m_pCharacter;
 	if(pDamager && pVictim && pDamager->IsSeeker() != pVictim->IsSeeker())
 	{
-		pVictim->Freeze(3);
+		pVictim->Freeze(g_Config.m_SvGrenadeFreezeTime);
 	}
 
 	return true;
