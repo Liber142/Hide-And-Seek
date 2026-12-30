@@ -4,9 +4,6 @@
 // hack for headerguard linter
 #endif
 
-#include <array>
-#include <memory>
-
 #ifndef IN_CLASS_CHARACTER
 
 #include <generated/protocol.h>
