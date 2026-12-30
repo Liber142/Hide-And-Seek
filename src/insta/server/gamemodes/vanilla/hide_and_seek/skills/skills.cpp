@@ -64,7 +64,7 @@ CBaseSkill::EActivation CGunSkill::HiderActivate(vec2 &Direction, vec2 &MouseTar
 	if(!pPlayer)
 		return EActivation::IGNORED;
 
-	pPlayer->m_HideTime = DURATION_SECONDS * m_pCharacter->Server()->TickSpeed();
+	m_pCharacter->m_HideTime = DURATION_SECONDS * m_pCharacter->Server()->TickSpeed();
 	GameServer()->CreateSound(m_pCharacter->GetPos(), SOUND_PLAYER_PAIN_LONG);
 	return EActivation::KEEP_SHOT;
 }
