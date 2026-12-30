@@ -37,6 +37,9 @@ public:
 	void InitSkills();
 	void ClearSkills();
 
+	int m_HideTime = 0;
+	bool m_Hidden = false;
+
 private:
 	ERole m_Role = ERole::HIDER;
 	class ISkill *m_apSkills[NUM_WEAPONS] = {nullptr};

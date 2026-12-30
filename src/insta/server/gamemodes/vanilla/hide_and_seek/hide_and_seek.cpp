@@ -296,18 +296,22 @@ void CGameControllerHideAndSeek::HidePlayers()
 {
 	for(CPlayer *pPlayer : GameServer()->m_apPlayers)
 	{
-		if(!pPlayer || !pPlayer->GetCharacter())
+		if(pPlayer == nullptr)
 			continue;
 
-		auto DoHide = [pPlayer](bool Hide) {
-			pPlayer->GetCharacter()->SetCollisionDisabled(Hide);
-			pPlayer->m_Hidden = Hide;
+		CCharacter *pChr = pPlayer->GetCharacter();
+		if(pChr == nullptr)
+			continue;
+
+		auto DoHide = [pChr](bool Hide) {
+			pChr->SetCollisionDisabled(Hide);
+			pChr->m_Hidden = Hide;
 		};
 
-		if(pPlayer->m_HideTime > 0)
+		if(pChr->m_HideTime > 0)
 		{
 			DoHide(true);
-			pPlayer->m_HideTime--;
+			pChr->m_HideTime--;
 		}
 		else
 			DoHide(false);
@@ -356,10 +360,14 @@ void CGameControllerHideAndSeek::KillAllPlayers()
 
 void CGameControllerHideAndSeek::SetSkin(CPlayer *pPlayer)
 {
-	if(!pPlayer)
+	if(pPlayer == nullptr)
 		return;
 
-	if(pPlayer->m_Hidden)
+	const CCharacter *pChr = pPlayer->GetCharacter();
+	if(pChr == nullptr)
+		return;
+
+	if(pChr->m_Hidden)
 	{
 		pPlayer->m_SkinInfoManager.SetSkinName(
 			ESkinPrio::HIGH, Config()->m_SvHiddenSkin);
@@ -433,8 +441,8 @@ void CGameControllerHideAndSeek::HandleCharacterTiles(
 	{
 		if(pChr->IsHider())
 		{
-			if(pChr->GetPlayer()->m_HideTime < 5)
-				pChr->GetPlayer()->m_HideTime = 2;
+			if(pChr->m_HideTime < 5)
+				pChr->m_HideTime = 2;
 		}
 	}
 }
@@ -463,7 +471,7 @@ bool CGameControllerHideAndSeek::ForceNetworkClipping(
 		}
 		if(pPlayer->GetCharacter() && pPlayer->GetCharacter()->IsSeeker())
 		{
-			return pChr->GetPlayer()->m_Hidden;
+			return pChr->m_Hidden;
 		}
 	}
 
