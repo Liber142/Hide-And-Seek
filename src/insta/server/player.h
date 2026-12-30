@@ -435,14 +435,6 @@ public:
 	int m_DeathsPerSeconds = 0;
 	CSaveTee *m_pTrainSave;
 
-	//hide and seek
-	int m_HideTime = 0;
-	bool m_Hidden = false;
-	bool m_Seeker = false;
-
-	int m_LastUseAbilityTick = 0;
-	int m_AbilityCoolDown = 30;
-
 	// needed for clang to avoid redundant access specifier
 private:
 #ifndef IN_CLASS_PLAYER
