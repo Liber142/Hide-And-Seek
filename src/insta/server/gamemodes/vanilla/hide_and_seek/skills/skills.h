@@ -36,18 +36,4 @@ private:
 	EActivation HiderActivate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos);
 };
 
-class CGrenadeSkill : public CBaseSkill
-{
-public:
-	CGrenadeSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
-
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From) override;
-
-protected:
-	EActivation Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
-	void Update() override;
-
-private:
-};
-
 #endif

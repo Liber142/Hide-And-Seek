@@ -132,29 +132,3 @@ bool CGunSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From)
 {
 	return false;
 }
-
-CGrenadeSkill::CGrenadeSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo) :
-	CBaseSkill(pCharacter, CooldownSeconds, Weapon, Ammo)
-{
-}
-
-CBaseSkill::EActivation CGrenadeSkill::Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos)
-{
-	return EActivation::IGNORED;
-}
-
-void CGrenadeSkill::Update()
-{
-}
-
-bool CGrenadeSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From)
-{
-	CCharacter *pDamager = GameServer()->m_apPlayers[From]->GetCharacter();
-	CCharacter *pVictim = m_pCharacter;
-	if(pDamager && pVictim && pDamager->IsSeeker() != pVictim->IsSeeker())
-	{
-		pVictim->Freeze(g_Config.m_SvGrenadeFreezeTime);
-	}
-
-	return true;
-}
