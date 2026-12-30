@@ -255,8 +255,6 @@ function(insta_patch_server)
       gamemodes/vanilla/hide_and_seek/hide_and_seek.h
       gamemodes/vanilla/hide_and_seek/pickup.cpp
       gamemodes/vanilla/hide_and_seek/pickup.h
-      gamemodes/vanilla/hide_and_seek/player.cpp
-      gamemodes/vanilla/hide_and_seek/player.h
       gamemodes/vanilla/hide_and_seek/skills/server_skill.cpp
       gamemodes/vanilla/hide_and_seek/skills/server_skill.h
       gamemodes/vanilla/hide_and_seek/skills/skill.cpp
