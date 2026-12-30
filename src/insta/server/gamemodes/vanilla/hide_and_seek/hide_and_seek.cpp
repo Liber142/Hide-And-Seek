@@ -242,24 +242,22 @@ void CGameControllerHideAndSeek::EndRound()
 {
 	for(CPlayer *pPlayer : GameServer()->m_apPlayers)
 	{
-		if(!pPlayer)
+		if(pPlayer == nullptr)
 			continue;
+
+		CCharacter *pChr = pPlayer->GetCharacter();
+		if(pChr == nullptr)
+			return;
 
 		if((Server()->Tick() - m_StartRoundTick) >= (Config()->m_SvRoundTime * Server()->TickSpeed()))
 		{
-			CCharacter *pCharacter = pPlayer->GetCharacter();
-			if(pPlayer->IsPlaying() && pCharacter && pCharacter->IsHider() && !pPlayer->IsPaused() && !pPlayer->m_IsDead)
+			if(pPlayer->IsPlaying() && pChr->IsHider() && !pPlayer->IsPaused() && !pPlayer->m_IsDead)
 				pPlayer->IncrementScore();
 		}
+
+		pChr->SetRole(CCharacter::ERole::HIDER);
 	}
 
-	for(CPlayer *pPlayer : GameServer()->m_apPlayers)
-		if(pPlayer)
-		{
-			if(pPlayer->GetCharacter())
-				pPlayer->GetCharacter()->SetRole(CCharacter::ERole::HIDER);
-			pPlayer->m_LastUseAbilityTick = 0;
-		}
 	m_vSeekerIds.clear();
 }
 
