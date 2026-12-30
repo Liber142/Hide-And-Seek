@@ -1,8 +1,6 @@
 #ifndef INSTA_SERVER_GAMEMODES_VANILLA_HIDE_AND_SEEK_HIDE_AND_SEEK_H
 #define INSTA_SERVER_GAMEMODES_VANILLA_HIDE_AND_SEEK_HIDE_AND_SEEK_H
 
-#include "skills/skill_set.h"
-
 #include <game/server/gamemodes/ddrace/ddrace/ddrace.h>
 
 #include <random>
@@ -27,9 +25,11 @@ public:
 
 	void OnInit(bool ServerStart) override;
 	void Tick() override;
+
 	void OnCharacterSpawn(class CCharacter *pChr) override;
+	int OnCharacterDeath(CCharacter *pVictim, CPlayer *pKiller, int Weapon) override;
+
 	void OnPlayerDisconnect(class CPlayer *pPlayer, const char *pReason) override;
-	void OnWeaponPickup(class CCharacter &Character, int Weapon) override;
 	bool SkipDamage(int Dmg, int From, int Weapon, const CCharacter *pCharacter, bool &ApplyForce) override;
 	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, int &Weapon, CCharacter &Character) override;
 	bool OnFireWeapon(CCharacter &Character, int &Weapon, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
@@ -38,10 +38,6 @@ public:
 
 private:
 	int m_CurTime;
-
-	CSkillSet m_aSkillSets[MAX_CLIENTS];
-
-	void ResetSkills(const class CPlayer *pPlayer);
 
 	std::array<std::unique_ptr<class CServerSkill>, NUM_WEAPONS> m_apServerSkills;
 
