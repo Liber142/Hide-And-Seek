@@ -17,7 +17,19 @@ class CCharacter : public CEntity
 	friend class CGameControllerHideAndSeek;
 
 public:
+	enum class ERole
+	{
+		HIDER,
+		SEEKER,
+	};
+
+	ERole GetRole() const { return m_Role; }
+	void SetRole(ERole Role) { m_Role = Role; }
+	bool IsSeeker() const { return m_Role == ERole::SEEKER; }
+	bool IsHider() const { return m_Role == ERole::HIDER; }
+
 private:
+	ERole m_Role = ERole::HIDER;
 #ifndef IN_CLASS_CHARACTER
 };
 #endif

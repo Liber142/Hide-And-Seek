@@ -31,7 +31,7 @@ bool CHammerSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, CChar
 {
 	CPlayer *pPlayer = Character.GameServer()->m_pController->GetPlayerOrNullptr(From);
 
-	if(pPlayer->m_Seeker && !Character.GetPlayer()->m_Seeker)
+	if(pPlayer && pPlayer->GetCharacter() && pPlayer->GetCharacter()->IsSeeker() && Character.IsHider())
 	{
 		if(!Character.IsPaused())
 		{
@@ -52,7 +52,7 @@ CGunSkill::CGunSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, int
 
 CBaseSkill::EActivation CGunSkill::Activate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos)
 {
-	if(m_Seeker)
+	if(Character.IsSeeker())
 		return SeekerActivate(Character, Direction, MouseTarget, ProjStartPos);
 	else
 		return HiderActivate(Character, Direction, MouseTarget, ProjStartPos);
@@ -76,7 +76,7 @@ CBaseSkill::EActivation CGunSkill::SeekerActivate(CCharacter &Character, vec2 &D
 
 	for(CPlayer *pPlayer : Character.GameServer()->m_apPlayers)
 	{
-		if(!pPlayer || pPlayer->m_Seeker || !pPlayer->IsPlaying() || pPlayer->IsPaused())
+		if(!pPlayer || !pPlayer->GetCharacter() || pPlayer->GetCharacter()->IsSeeker() || !pPlayer->IsPlaying() || pPlayer->IsPaused())
 			continue;
 
 		CCharacter *pTarget = pPlayer->GetCharacter();
@@ -98,7 +98,7 @@ CBaseSkill::EActivation CGunSkill::SeekerActivate(CCharacter &Character, vec2 &D
 
 void CGunSkill::Update(CCharacter &Character)
 {
-	if(m_Shots > 0 && m_Seeker)
+	if(m_Shots > 0 && Character.IsSeeker())
 	{
 		const vec2 Pos = Character.GetPos();
 

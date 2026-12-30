@@ -13,7 +13,6 @@ CBaseSkill::CBaseSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, i
 	m_CooldownSeconds(CooldownSeconds),
 	m_Ammo(Ammo)
 {
-	m_Seeker = m_Player.m_Seeker;
 }
 
 bool CBaseSkill::OnFireWeapon(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos)

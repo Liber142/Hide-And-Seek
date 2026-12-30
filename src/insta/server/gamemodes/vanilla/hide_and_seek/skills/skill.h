@@ -56,7 +56,6 @@ protected:
 	virtual EActivation Activate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) = 0;
 	virtual void Update(CCharacter &Character) {}
 
-	bool m_Seeker = false;
 
 	int m_Weapon;
 

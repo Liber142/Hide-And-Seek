@@ -41,9 +41,9 @@ void CHideAndSeekPickup::Tick()
 		if(pPlayer == nullptr)
 			return;
 
-		if(m_SubType == WEAPON_LASER && !pPlayer->m_Seeker)
+		if(m_SubType == WEAPON_LASER && !pChr->IsSeeker())
 			return;
-		if(m_SubType == WEAPON_SHOTGUN && pPlayer->m_Seeker)
+		if(m_SubType == WEAPON_SHOTGUN && pChr->IsSeeker())
 			return;
 
 		CPickup::Tick();

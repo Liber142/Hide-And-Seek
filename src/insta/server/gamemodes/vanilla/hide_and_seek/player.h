@@ -13,7 +13,6 @@ public:
 	//hide and seek
 	int m_HideTime = 0;
 	bool m_Hidden = false;
-	bool m_Seeker = false;
 
 	int m_LastUseAbilityTick = 0;
 	int m_AbilityCoolDown = 30;
