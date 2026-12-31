@@ -42,9 +42,9 @@ Below is a list of all the settings that were added in ddnet-insta.
 + `sv_counting_time` How many time in seconds seeker count before start seek
 + `sv_ability_cool_down` How many time in seconds ability will be restore
 + `sv_pickips_cooldown` Cooldown for respawn pickups
-+ `sv_slow_duration` Hom many time in seconds victim will be slowed
-+ `sv_slow_strenght` Strenght the slow in percentage
-+ `sv_blind_duration` Hom many time in seconds victim will be blinded
++ `sv_slow_duration` How many time in seconds victim will be slowed
++ `sv_slow_strength` Strength the slow in percentage
++ `sv_blind_duration` How many time in seconds victim will be blinded
 + `sv_spectator_votes` Allow spectators to vote
 + `sv_spectator_votes_sixup` Allow 0.7 players to vote as spec if sv_spectator_vote is 1 (hacky dead spec)
 + `sv_bang_commands` chat cmds like !1vs1 -1=fully gone 0=off with error 1=read only no votes 2=all commands

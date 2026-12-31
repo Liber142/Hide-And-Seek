@@ -16,7 +16,7 @@ CSlowDebuff::CSlowDebuff(CCharacter *pCharacter, int DurationSeconds) :
 
 void CSlowDebuff::ModifyTuning(CTuningParams &Tuning) const
 {
-	const float SlowFactor = Config()->m_SvSlowStrenght * 0.01;
+	const float SlowFactor = Config()->m_SvSlowStrength * 0.01;
 	Tuning.m_GroundControlSpeed = Tuning.m_GroundControlSpeed * SlowFactor;
 	Tuning.m_GroundControlAccel = Tuning.m_GroundControlAccel * SlowFactor;
 	Tuning.m_AirControlSpeed = Tuning.m_AirControlSpeed * SlowFactor;
