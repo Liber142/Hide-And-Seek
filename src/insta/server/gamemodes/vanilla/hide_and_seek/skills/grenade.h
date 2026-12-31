@@ -6,13 +6,13 @@
 class CGrenadeSkill : public CBaseSkill
 {
 public:
-	CGrenadeSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
+	CGrenadeSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
 
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, CCharacter &Character) override;
+	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &Character) override;
 
 protected:
-	EActivation Activate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
-	void Update(CCharacter &Character) override;
+	EActivation Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
+	void Update() override;
 
 private:
 };

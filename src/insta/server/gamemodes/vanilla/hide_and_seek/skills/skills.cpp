@@ -28,19 +28,25 @@ void CHammerSkill::Update()
 {
 }
 
-bool CHammerSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From)
+bool CHammerSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, CCharacter &Character)
 {
-	CPlayer *pPlayer = GameServer()->m_pController->GetPlayerOrNullptr(From);
-
-	if(pPlayer && pPlayer->GetCharacter() && pPlayer->GetCharacter()->IsSeeker() && m_pCharacter->IsHider())
+	if(m_pCharacter->IsSeeker() && Character.IsHider())
 	{
-		if(!m_pCharacter->IsPaused())
+		if(!Character.IsPaused())
+		{
+			Character.Pause(true);
+			Character.GetPlayer()->Pause(CPlayer::PAUSE_SPEC, true);
+		}
+
+		CPlayer *pPlayer = m_pCharacter->GetPlayer();
+		if(pPlayer == nullptr)
+			return false;
+
+		if(!Character.IsPaused())
 		{
 			pPlayer->IncrementScore();
-			m_pCharacter->Pause(true);
-			m_pCharacter->GetPlayer()->Pause(CPlayer::PAUSE_SPEC, true);
-			GameServer()->m_pController->SendDeathInfoMessage(m_pCharacter, pPlayer->GetCid(), m_Weapon, 0);
-			GameServer()->m_pController->SendDeathEvent(m_pCharacter, pPlayer->GetCid(), m_Weapon);
+			GameServer()->m_pController->SendDeathInfoMessage(&Character, pPlayer->GetCid(), m_Weapon, 0);
+			GameServer()->m_pController->SendDeathEvent(&Character, pPlayer->GetCid(), m_Weapon);
 		}
 	}
 	return false;
@@ -126,9 +132,4 @@ void CGunSkill::Update()
 
 		m_Shots--;
 	}
-}
-
-bool CGunSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From)
-{
-	return false;
 }

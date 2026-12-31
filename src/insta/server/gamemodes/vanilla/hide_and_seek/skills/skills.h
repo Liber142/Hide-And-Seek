@@ -7,7 +7,8 @@ class CHammerSkill : public CBaseSkill
 {
 public:
 	CHammerSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From) override;
+
+	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &Character) override;
 
 protected:
 	EActivation Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
@@ -18,8 +19,6 @@ class CGunSkill : public CBaseSkill
 {
 public:
 	CGunSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
-
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From) override;
 
 protected:
 	EActivation Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;

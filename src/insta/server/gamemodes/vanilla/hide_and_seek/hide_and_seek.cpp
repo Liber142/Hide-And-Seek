@@ -1,5 +1,6 @@
 #include "hide_and_seek.h"
 
+#include "skills/grenade.h"
 #include "skills/server_skill.h"
 #include "skills/skills.h"
 
@@ -424,10 +425,17 @@ bool CGameControllerHideAndSeek::OnCharacterTakeDamage(
 	if(SkipDamage(Dmg, From, Weapon, &Character, ApplyForce))
 		Dmg = 0;
 
-	ISkill *pSkill = Character.GetSkill(Weapon);
+	CPlayer *pPlayerFrom = GetPlayerOrNullptr(From);
+	if(pPlayerFrom == nullptr)
+		return ApplyForce;
+
+	CCharacter *pChr = pPlayerFrom->GetCharacter();
+	if(pChr == nullptr)
+		return ApplyForce;
+	ISkill *pSkill = pChr->GetSkill(Weapon);
 
 	if(pSkill)
-		return pSkill->OnCharacterTakeDamage(Force, Dmg, From);
+		return pSkill->OnCharacterTakeDamage(Force, Dmg, Character);
 
 	return ApplyForce;
 }

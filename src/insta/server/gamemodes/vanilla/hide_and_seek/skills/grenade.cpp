@@ -4,6 +4,7 @@
 #include <base/vmath.h>
 
 #include <engine/server.h>
+#include <engine/shared/config.h>
 
 #include <game/server/entities/character.h>
 #include <game/server/gamecontext.h>
@@ -13,27 +14,27 @@
 #include <insta/server/entities/ddnet_pvp/vanilla_projectile.h>
 #include <insta/server/gamemodes/vanilla/hide_and_seek/hide_and_seek.h>
 
-CGrenadeSkill::CGrenadeSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, int Ammo) :
-	CBaseSkill(Player, CooldownSeconds, Weapon, Ammo)
+CGrenadeSkill::CGrenadeSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo) :
+	CBaseSkill(pCharacter, CooldownSeconds, Weapon, Ammo)
 {
 }
 
-CBaseSkill::EActivation CGrenadeSkill::Activate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos)
+CBaseSkill::EActivation CGrenadeSkill::Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos)
 {
 	return EActivation::IGNORED;
 }
 
-void CGrenadeSkill::Update(CCharacter &Character)
+void CGrenadeSkill::Update()
 {
 }
 
-bool CGrenadeSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, CCharacter &Character)
+bool CGrenadeSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, CCharacter &Character)
 {
-	CPlayer *pDamager = Character.GameServer()->m_apPlayers[From];
-	CPlayer *pVictim = Character.GetPlayer();
-	if(pDamager && pVictim && pDamager->m_Seeker != pVictim->m_Seeker)
+	CCharacter *pDamager = m_pCharacter;
+	CCharacter *pVictim = &Character;
+	if(pDamager && pVictim && pDamager->GetRole() != pVictim->GetRole())
 	{
-		Character.Freeze(g_Config.m_SvGrenadeFreezeTime);
+		pVictim->Freeze(g_Config.m_SvGrenadeFreezeTime);
 	}
 
 	return true;
