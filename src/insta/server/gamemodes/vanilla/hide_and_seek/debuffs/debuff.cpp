@@ -32,3 +32,8 @@ void CBaseDebuff::Finish()
 {
 	OnRemove();
 }
+
+class CGameContext *CBaseDebuff::GameServer()
+{
+	return m_pCharacter->GameServer();
+}

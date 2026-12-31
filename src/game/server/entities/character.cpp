@@ -1412,11 +1412,11 @@ void CCharacter::Snap(int SnappingClient)
 	DDNetCharacter.m_TargetX = m_Core.m_Input.m_TargetX;
 	DDNetCharacter.m_TargetY = m_Core.m_Input.m_TargetY;
 
-	// ddnet-insta
-	GameServer()->m_pController->SnapDDNetCharacter(SnappingClient, this, &DDNetCharacter);
-
 	// OVERRIDE_NONE is the default value, the object is zeroed, so it would incorrectly become 0
 	DDNetCharacter.m_TuneZoneOverride = TuneZone::OVERRIDE_NONE;
+
+	// ddnet-insta
+	GameServer()->m_pController->SnapDDNetCharacter(SnappingClient, this, &DDNetCharacter);
 
 	Server()->SnapNewItem(TranslatedId, DDNetCharacter);
 }

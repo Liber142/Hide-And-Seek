@@ -85,10 +85,10 @@ void CCharacter::ModifyTuning(CTuningParams &Tuning) const
 		pDebuff->ModifyTuning(Tuning);
 }
 
-void CCharacter::ModifySnap(bool IsVictim, CNetObj_DDNetCharacter &Snap) const
+void CCharacter::ModifySnap(int SnappingClient, CNetObj_DDNetCharacter &Snap) const
 {
 	for(const auto &pDebuff : m_vpDebuffs)
-		pDebuff->ModifySnap(IsVictim, Snap);
+		pDebuff->ModifySnap(SnappingClient, Snap);
 }
 
 void CCharacter::SendDebuffTuning()

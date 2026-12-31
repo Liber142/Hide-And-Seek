@@ -16,7 +16,7 @@ public:
 	void Finish();
 
 	virtual void ModifyTuning(CTuningParams &Tuning) const {}
-	virtual void ModifySnap(bool IsVictim, CNetObj_DDNetCharacter &Snap) const {}
+	virtual void ModifySnap(int SnappingClient, CNetObj_DDNetCharacter &Snap) const {}
 
 protected:
 	CBaseDebuff(CCharacter *pCharacter, int DurationSeconds);
@@ -24,6 +24,8 @@ protected:
 	virtual void OnApply() {}
 	virtual void Update() {}
 	virtual void OnRemove() {}
+
+	class CGameContext *GameServer();
 
 	CCharacter *m_pCharacter;
 

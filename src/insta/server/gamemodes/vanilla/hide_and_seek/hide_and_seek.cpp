@@ -489,8 +489,7 @@ void CGameControllerHideAndSeek::SnapDDNetCharacter(int SnappingClient, CCharact
 {
 	CGameControllerDDRace::SnapDDNetCharacter(SnappingClient, pChr, pDDNetCharacter);
 
-	const bool IsVictim = pChr->GetPlayer() && pChr->GetPlayer()->GetCid() == SnappingClient;
-	pChr->ModifySnap(IsVictim, *pDDNetCharacter);
+	pChr->ModifySnap(SnappingClient, *pDDNetCharacter);
 }
 
 int CGameControllerHideAndSeek::SnapGameInfoExFlags2(int SnappingClient, int DDRaceFlags)
