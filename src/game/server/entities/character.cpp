@@ -1200,6 +1200,8 @@ void CCharacter::SnapCharacter(int SnappingClient, int MapId)
 		Character.m_Armor = Armor;
 		Character.m_PlayerFlags = GetPlayer()->m_PlayerFlags;
 
+		ModifySnap(SnappingClient, Character);
+
 		Server()->SnapNewItem(MapId, Character);
 	}
 	else

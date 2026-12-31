@@ -3,7 +3,6 @@
 
 class CCharacter;
 class CTuningParams;
-struct CNetObj_DDNetCharacter;
 
 class CBaseDebuff
 {
@@ -16,7 +15,8 @@ public:
 	void Finish();
 
 	virtual void ModifyTuning(CTuningParams &Tuning) const {}
-	virtual void ModifySnap(int SnappingClient, CNetObj_DDNetCharacter &Snap) const {}
+	virtual void ModifySnap(int SnappingClient, struct CNetObj_DDNetCharacter &Snap) const {}
+	virtual void ModifySnap(int SnappingClient, struct CNetObj_Character &Snap) const {}
 
 protected:
 	CBaseDebuff(CCharacter *pCharacter, int DurationSeconds);
@@ -25,7 +25,7 @@ protected:
 	virtual void Update() {}
 	virtual void OnRemove() {}
 
-	class CGameContext *GameServer();
+	class CGameContext *GameServer() const;
 
 	CCharacter *m_pCharacter;
 

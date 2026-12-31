@@ -39,6 +39,7 @@ public:
 	void ClearDebuffs();
 	void ModifyTuning(class CTuningParams &Tuning) const;
 	void ModifySnap(int SnappingClient, struct CNetObj_DDNetCharacter &Snap) const;
+	void ModifySnap(int SnappingClient, struct CNetObj_Character &Snap) const;
 
 	int m_HideTime = 0;
 	bool m_Hidden = false;

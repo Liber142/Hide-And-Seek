@@ -251,6 +251,8 @@ function(insta_patch_server)
       gamemodes/vanilla/fly/fly.h
       gamemodes/vanilla/hide_and_seek/character.cpp
       gamemodes/vanilla/hide_and_seek/character.h
+      gamemodes/vanilla/hide_and_seek/debuffs/blind.cpp
+      gamemodes/vanilla/hide_and_seek/debuffs/blind.h
       gamemodes/vanilla/hide_and_seek/debuffs/debuff.cpp
       gamemodes/vanilla/hide_and_seek/debuffs/debuff.h
       gamemodes/vanilla/hide_and_seek/debuffs/slow.cpp

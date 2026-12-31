@@ -91,6 +91,12 @@ void CCharacter::ModifySnap(int SnappingClient, CNetObj_DDNetCharacter &Snap) co
 		pDebuff->ModifySnap(SnappingClient, Snap);
 }
 
+void CCharacter::ModifySnap(int SnappingClient, CNetObj_Character &Snap) const
+{
+	for(const auto &pDebuff : m_vpDebuffs)
+		pDebuff->ModifySnap(SnappingClient, Snap);
+}
+
 void CCharacter::SendDebuffTuning()
 {
 	GameServer()->SendTuningParams(m_pPlayer->GetCid(), m_TuneZone);
