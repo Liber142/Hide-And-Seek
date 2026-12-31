@@ -34,12 +34,21 @@ public:
 	void InitSkills();
 	void ClearSkills();
 
+	void AddDebuff(std::unique_ptr<class CBaseDebuff> pDebuff);
+	void TickDebuffs();
+	void ClearDebuffs();
+	void ModifyTuning(class CTuningParams &Tuning) const;
+	void ModifySnap(bool IsVictim, struct CNetObj_DDNetCharacter &Snap) const;
+
 	int m_HideTime = 0;
 	bool m_Hidden = false;
 
 private:
 	ERole m_Role = ERole::HIDER;
 	class ISkill *m_apSkills[NUM_WEAPONS] = {nullptr};
+	std::vector<std::unique_ptr<class CBaseDebuff>> m_vpDebuffs;
+
+	void SendDebuffTuning();
 #ifndef IN_CLASS_CHARACTER
 };
 #endif

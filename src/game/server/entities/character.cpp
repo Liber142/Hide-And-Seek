@@ -2174,6 +2174,7 @@ void CCharacter::HandleTuneLayer()
 	int CurrentIndex = Collision()->GetMapIndex(m_Pos);
 	m_TuneZone = Collision()->IsTune(CurrentIndex);
 	m_Core.m_Tuning = TuningList()[m_TuneZone]; // throw tunings from specific zone into gamecore
+	GameServer()->m_pController->ModifyCharacterTuning(this, m_Core.m_Tuning); // ddnet-insta
 
 	if(m_TuneZone != m_TuneZoneOld) // don't send tunigs all the time
 	{

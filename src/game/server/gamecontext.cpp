@@ -1184,6 +1184,9 @@ void CGameContext::SendTuningParams(int ClientId, int Zone)
 	CCharacter *pCharacter = m_apPlayers[ClientId]->GetCharacter();
 	int NeededFakeTuning = pCharacter ? pCharacter->NeededFaketuning() : 0;
 
+	if(pCharacter)
+		m_pController->ModifyCharacterTuning(pCharacter, Params); // ddnet-insta
+
 	if(NeededFakeTuning & FAKETUNE_SOLO)
 	{
 		Params.m_PlayerCollision = 0;

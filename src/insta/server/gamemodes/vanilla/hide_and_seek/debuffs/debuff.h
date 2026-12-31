@@ -1,0 +1,35 @@
+#ifndef INSTA_SERVER_GAMEMODES_VANILLA_HIDE_AND_SEEK_DEBUFFS_DEBUFF_H
+#define INSTA_SERVER_GAMEMODES_VANILLA_HIDE_AND_SEEK_DEBUFFS_DEBUFF_H
+
+class CCharacter;
+class CTuningParams;
+struct CNetObj_DDNetCharacter;
+
+class CBaseDebuff
+{
+public:
+	virtual ~CBaseDebuff() = 0;
+
+	void Start();
+	void OnTick();
+	bool IsExpired() const;
+	void Finish();
+
+	virtual void ModifyTuning(CTuningParams &Tuning) const {}
+	virtual void ModifySnap(bool IsVictim, CNetObj_DDNetCharacter &Snap) const {}
+
+protected:
+	CBaseDebuff(CCharacter *pCharacter, int DurationSeconds);
+
+	virtual void OnApply() {}
+	virtual void Update() {}
+	virtual void OnRemove() {}
+
+	CCharacter *m_pCharacter;
+
+private:
+	int m_DurationSeconds;
+	int m_EndTick = 0;
+};
+
+#endif

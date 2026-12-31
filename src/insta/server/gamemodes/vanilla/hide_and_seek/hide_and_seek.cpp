@@ -72,6 +72,7 @@ void CGameControllerHideAndSeek::OnCharacterSpawn(class CCharacter *pChr)
 int CGameControllerHideAndSeek::OnCharacterDeath(CCharacter *pVictim, CPlayer *pKiller, int Weapon)
 {
 	pVictim->ClearSkills();
+	pVictim->ClearDebuffs();
 
 	return CGameControllerDDRace::OnCharacterDeath(pVictim, pKiller, Weapon);
 }
@@ -98,6 +99,8 @@ void CGameControllerHideAndSeek::Tick()
 		CCharacter *pChr = pPlayer->GetCharacter();
 		if(!pChr)
 			continue;
+
+		pChr->TickDebuffs();
 
 		for(int Weapon = 0; Weapon < NUM_WEAPONS; ++Weapon)
 		{
@@ -247,7 +250,7 @@ void CGameControllerHideAndSeek::EndRound()
 
 		CCharacter *pChr = pPlayer->GetCharacter();
 		if(pChr == nullptr)
-			return;
+			continue;
 
 		if((Server()->Tick() - m_StartRoundTick) >= (Config()->m_SvRoundTime * Server()->TickSpeed()))
 		{
@@ -256,6 +259,7 @@ void CGameControllerHideAndSeek::EndRound()
 		}
 
 		pChr->SetRole(CCharacter::ERole::HIDER);
+		pChr->ClearDebuffs();
 	}
 
 	m_vSeekerIds.clear();
@@ -474,6 +478,19 @@ bool CGameControllerHideAndSeek::ForceNetworkClipping(
 	}
 
 	return CallParent();
+}
+
+void CGameControllerHideAndSeek::ModifyCharacterTuning(CCharacter *pChr, CTuningParams &Tuning)
+{
+	pChr->ModifyTuning(Tuning);
+}
+
+void CGameControllerHideAndSeek::SnapDDNetCharacter(int SnappingClient, CCharacter *pChr, CNetObj_DDNetCharacter *pDDNetCharacter)
+{
+	CGameControllerDDRace::SnapDDNetCharacter(SnappingClient, pChr, pDDNetCharacter);
+
+	const bool IsVictim = pChr->GetPlayer() && pChr->GetPlayer()->GetCid() == SnappingClient;
+	pChr->ModifySnap(IsVictim, *pDDNetCharacter);
 }
 
 int CGameControllerHideAndSeek::SnapGameInfoExFlags2(int SnappingClient, int DDRaceFlags)
