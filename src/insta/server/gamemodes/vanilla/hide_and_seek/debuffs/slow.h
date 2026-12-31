@@ -16,8 +16,7 @@ public:
 	void Update() override;
 
 private:
-	static constexpr int FIRST_SLOW_ZONE = 255;
-	static constexpr int LAST_SLOW_ZONE = 253;
+	static constexpr int SLOW_TUNE_ZONE = 255;
 };
 
 #endif
