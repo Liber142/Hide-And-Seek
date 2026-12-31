@@ -3,10 +3,12 @@
 
 #include "debuff.h"
 
+#include <engine/shared/config.h>
+
 class CSlowDebuff : public CBaseDebuff
 {
 public:
-	CSlowDebuff(CCharacter *pCharacter, int DurationSeconds = DEFAULT_DURATION_SECONDS);
+	CSlowDebuff(CCharacter *pCharacter, int DurationSeconds = g_Config.m_SvSlowDuration);
 
 	void ModifyTuning(CTuningParams &Tuning) const override;
 	void ModifySnap(int SnappingClient, CNetObj_DDNetCharacter &Snap) const override;
@@ -14,9 +16,6 @@ public:
 	void Update() override;
 
 private:
-	static constexpr int DEFAULT_DURATION_SECONDS = 10;
-	static constexpr float SLOW_FACTOR = 0.5f;
-
 	static constexpr int FIRST_SLOW_ZONE = 255;
 	static constexpr int LAST_SLOW_ZONE = 253;
 };

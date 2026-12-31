@@ -3,10 +3,12 @@
 
 #include "debuff.h"
 
+#include <engine/shared/config.h>
+
 class CBlindDebuff : public CBaseDebuff
 {
 public:
-	CBlindDebuff(CCharacter *pCharacter, int DurationSeconds = DEFAULT_DURATION_SECONDS);
+	CBlindDebuff(CCharacter *pCharacter, int DurationSeconds = g_Config.m_SvBlindDuration);
 
 	void ModifySnap(int SnappingClient, CNetObj_Character &Snap) const override;
 

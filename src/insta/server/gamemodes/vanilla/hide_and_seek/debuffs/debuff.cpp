@@ -1,6 +1,7 @@
 #include "debuff.h"
 
 #include <engine/server.h>
+#include <engine/shared/config.h>
 
 #include <game/server/entities/character.h>
 
@@ -36,4 +37,9 @@ void CBaseDebuff::Finish()
 class CGameContext *CBaseDebuff::GameServer() const
 {
 	return m_pCharacter->GameServer();
+}
+
+class CConfig *CBaseDebuff::Config() const
+{
+	return &g_Config;
 }

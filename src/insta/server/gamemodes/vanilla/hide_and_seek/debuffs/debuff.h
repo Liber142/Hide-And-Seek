@@ -26,6 +26,7 @@ protected:
 	virtual void OnRemove() {}
 
 	class CGameContext *GameServer() const;
+	class CConfig *Config() const;
 
 	CCharacter *m_pCharacter;
 
