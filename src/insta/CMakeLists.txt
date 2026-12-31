@@ -249,6 +249,8 @@ function(insta_patch_server)
       gamemodes/vanilla/dm/sql_columns.h
       gamemodes/vanilla/fly/fly.cpp
       gamemodes/vanilla/fly/fly.h
+      gamemodes/vanilla/hide_and_seek/character.cpp
+      gamemodes/vanilla/hide_and_seek/character.h
       gamemodes/vanilla/hide_and_seek/hide_and_seek.cpp
       gamemodes/vanilla/hide_and_seek/hide_and_seek.h
       gamemodes/vanilla/hide_and_seek/pickup.cpp
@@ -257,8 +259,6 @@ function(insta_patch_server)
       gamemodes/vanilla/hide_and_seek/skills/server_skill.h
       gamemodes/vanilla/hide_and_seek/skills/skill.cpp
       gamemodes/vanilla/hide_and_seek/skills/skill.h
-      gamemodes/vanilla/hide_and_seek/skills/skill_set.cpp
-      gamemodes/vanilla/hide_and_seek/skills/skill_set.h
       gamemodes/vanilla/hide_and_seek/skills/skills.cpp
       gamemodes/vanilla/hide_and_seek/skills/skills.h
       gamemodes/vanilla/tsmash/tsmash.cpp

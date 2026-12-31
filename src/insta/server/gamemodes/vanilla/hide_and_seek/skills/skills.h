@@ -6,25 +6,25 @@
 class CHammerSkill : public CBaseSkill
 {
 public:
-	CHammerSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, CCharacter &Character) override;
+	CHammerSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
+	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From) override;
 
 protected:
-	EActivation Activate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
-	void Update(CCharacter &Character) override;
+	EActivation Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
+	void Update() override;
 };
 
 class CGunSkill : public CBaseSkill
 {
 public:
-	CGunSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
+	CGunSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
 
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, CCharacter &Character) override;
+	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From) override;
 
 protected:
-	EActivation Activate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
+	EActivation Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
 
-	void Update(CCharacter &Character) override;
+	void Update() override;
 
 private:
 	static constexpr int PROJECTILE_LIFE_TICKS = 999;
@@ -32,20 +32,20 @@ private:
 	int m_Shots = 0;
 	const class CCharacter *m_pClosest = nullptr;
 
-	EActivation SeekerActivate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos);
-	EActivation HiderActivate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos);
+	EActivation SeekerActivate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos);
+	EActivation HiderActivate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos);
 };
 
 class CGrenadeSkill : public CBaseSkill
 {
 public:
-	CGrenadeSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
+	CGrenadeSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
 
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, CCharacter &Character) override;
+	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From) override;
 
 protected:
-	EActivation Activate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
-	void Update(CCharacter &Character) override;
+	EActivation Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
+	void Update() override;
 
 private:
 };

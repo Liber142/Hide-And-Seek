@@ -1,5 +1,7 @@
 #include "pickup.h"
 
+#include "skills/skill.h"
+
 #include <generated/protocol.h>
 
 #include <game/client/pickup_data.h>
@@ -41,13 +43,15 @@ void CHideAndSeekPickup::Tick()
 		if(pPlayer == nullptr)
 			return;
 
-		if(m_SubType == WEAPON_LASER && !pPlayer->m_Seeker)
+		if(m_SubType == WEAPON_LASER && !pChr->IsSeeker())
 			return;
-		if(m_SubType == WEAPON_SHOTGUN && pPlayer->m_Seeker)
+		if(m_SubType == WEAPON_SHOTGUN && pChr->IsSeeker())
 			return;
 
 		CPickup::Tick();
-		GameServer()->m_pController->OnWeaponPickup(*pChr, m_SubType);
+		ISkill *pSkill = pChr->GetSkill(m_SubType);
+		if(pSkill)
+			pSkill->Reload(1);
 		m_Taken = true;
 	}
 }
