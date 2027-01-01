@@ -3,17 +3,18 @@
 
 #include "skill.h"
 
-class CGrenadeSkill : public CBaseSkill
+class CLaserSkill : public CBaseSkill
 {
 public:
-	CGrenadeSkill(const CPlayer &Player, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
+	CLaserSkill(CCharacter *pCharacter, int CooldownSeconds, int Weapon, int Ammo = UNLIMITED_AMMO);
 
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, CCharacter &Character) override;
+	bool OnLaserHit(int Bounces, int From, CCharacter *pVictim) override;
 
 protected:
-	EActivation Activate(CCharacter &Character, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
-	void Update(CCharacter &Character) override;
+	EActivation Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
+	void Update() override;
 
 private:
 };
+
 #endif
