@@ -59,7 +59,7 @@ bool CBaseSkill::IsExpired() const
 	return m_Ammo == 0;
 }
 
-bool CBaseSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From)
+bool CBaseSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &Character)
 {
 	return false;
 }

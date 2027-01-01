@@ -14,7 +14,7 @@ public:
 
 	virtual bool OnFireWeapon(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) = 0;
 	virtual void OnTick() = 0;
-	virtual bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From) = 0;
+	virtual bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &Character) = 0;
 
 	virtual float CooldownProgress(int Tick) const = 0;
 	virtual bool IsExpired() const = 0;
@@ -31,7 +31,7 @@ public:
 
 	bool OnFireWeapon(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) final;
 	void OnTick() final;
-	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From) override;
+	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &Character) override;
 
 	float CooldownProgress(int Tick) const final;
 	bool IsExpired() const final;
