@@ -17,6 +17,7 @@ public:
 
 	bool MarkedForDestroy() { return m_MarkedForDestroy; }
 
+	bool IsTaken() { return m_Taken; }
 	void Respawn() { m_Taken = false; }
 
 private:

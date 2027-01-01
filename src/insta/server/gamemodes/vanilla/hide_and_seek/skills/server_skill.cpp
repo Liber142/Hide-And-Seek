@@ -31,6 +31,9 @@ bool CServerSkill::OnActivate()
 	if(m_vSpawnPositions.empty())
 		return false;
 
+	if(m_pPickup && m_pPickup->IsTaken() == false)
+		return false;
+
 	RemovePickup();
 
 	static std::mt19937 s_Engine{std::random_device{}()};
