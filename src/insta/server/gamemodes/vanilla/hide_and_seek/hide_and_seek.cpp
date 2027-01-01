@@ -454,18 +454,18 @@ bool CGameControllerHideAndSeek::OnLaserHit(int Bounces, int From, int Weapon, C
 
 	CPlayer *pPlayerFrom = GetPlayerOrNullptr(From);
 	if(pPlayerFrom == nullptr)
-		Return();
+		return Return();
 
 	CCharacter *pChr = pPlayerFrom->GetCharacter();
 	if(pChr == nullptr)
-		Return();
+		return Return();
 
 	ISkill *pSkill = pChr->GetSkill(Weapon);
 
 	if(pSkill)
 		return pSkill->OnLaserHit(Bounces, From, pVictim);
 
-	return CGameControllerDDRace::OnLaserHit(Bounces, From, Weapon, pVictim);
+	return Return();
 }
 
 void CGameControllerHideAndSeek::HandleCharacterTiles(
