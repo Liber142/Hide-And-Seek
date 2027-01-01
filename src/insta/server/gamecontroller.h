@@ -669,8 +669,15 @@ public:
 	/*
 		Function: OnWeaponPickup
 			Called when players pickup new weapon
+			Needed by hide and seek
 	*/
 	virtual void OnWeaponPickup(CCharacter &Character, int Weapon) {}
+
+	/* Function: OverrideTuneZone
+			Uses for override tune zone only one Charanter
+			Needed by hide and seek
+	*/
+	virtual int OverrideTuneZone(CCharacter *pChr, int MapZone) { return MapZone; }
 
 	/*
 		Function: OnFireHook

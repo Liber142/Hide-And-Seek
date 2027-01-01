@@ -64,6 +64,11 @@ bool CBaseSkill::OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &
 	return false;
 }
 
+bool CBaseSkill::OnLaserHit(int Bounces, int From, CCharacter *pVictim)
+{
+	return false;
+}
+
 class CGameContext *CBaseSkill::GameServer()
 {
 	return m_pCharacter->GameServer();

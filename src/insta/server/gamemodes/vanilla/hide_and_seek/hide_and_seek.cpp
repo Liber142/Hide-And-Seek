@@ -2,6 +2,7 @@
 
 #include "skills/grenade.h"
 #include "skills/server_skill.h"
+#include "skills/shotgun.h"
 #include "skills/skills.h"
 
 #include <base/str.h>
@@ -61,6 +62,7 @@ void CGameControllerHideAndSeek::OnCharacterSpawn(class CCharacter *pChr)
 	pChr->GiveSkill(WEAPON_GUN, new CGunSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_GUN));
 	pChr->GiveSkill(WEAPON_HAMMER, new CHammerSkill(pChr, -1, WEAPON_HAMMER));
 	pChr->GiveSkill(WEAPON_GRENADE, new CGrenadeSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_GRENADE, 1));
+	pChr->GiveSkill(WEAPON_SHOTGUN, new CShotgunSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_SHOTGUN, 1));
 
 	if(m_HideAndSeekGameState == RUNNING)
 	{
@@ -444,6 +446,28 @@ bool CGameControllerHideAndSeek::OnCharacterTakeDamage(
 	return ApplyForce;
 }
 
+bool CGameControllerHideAndSeek::OnLaserHit(int Bounces, int From, int Weapon, CCharacter *pVictim)
+{
+	const auto Return = [&]() {
+		return CGameControllerDDRace::OnLaserHit(Bounces, From, Weapon, pVictim);
+	};
+
+	CPlayer *pPlayerFrom = GetPlayerOrNullptr(From);
+	if(pPlayerFrom == nullptr)
+		return Return();
+
+	CCharacter *pChr = pPlayerFrom->GetCharacter();
+	if(pChr == nullptr)
+		return Return();
+
+	ISkill *pSkill = pChr->GetSkill(Weapon);
+
+	if(pSkill)
+		return pSkill->OnLaserHit(Bounces, From, pVictim);
+
+	return Return();
+}
+
 void CGameControllerHideAndSeek::HandleCharacterTiles(
 	CCharacter *pChr, int MapIndex)
 {
@@ -559,5 +583,4 @@ void CGameControllerHideAndSeek::MakeRandomSeeker(int Count)
 		m_vLastSeekersIds.push_back(aPlayingIds[i]);
 	}
 }
-
 REGISTER_GAMEMODE(hide_and_seek, CGameControllerHideAndSeek(pGameServer));

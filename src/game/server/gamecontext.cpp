@@ -1185,7 +1185,7 @@ void CGameContext::SendTuningParams(int ClientId, int Zone)
 	int NeededFakeTuning = pCharacter ? pCharacter->NeededFaketuning() : 0;
 
 	if(pCharacter)
-		m_pController->ModifyCharacterTuning(pCharacter, Params); // ddnet-insta
+		m_pController->ModifyCharacterTuning(pCharacter, Params); // hide_and_seek
 
 	if(NeededFakeTuning & FAKETUNE_SOLO)
 	{

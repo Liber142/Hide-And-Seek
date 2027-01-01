@@ -3,6 +3,8 @@
 
 #include "skill.h"
 
+#include <engine/shared/protocol.h>
+
 class CHammerSkill : public CBaseSkill
 {
 public:
@@ -34,5 +36,4 @@ private:
 	EActivation SeekerActivate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos);
 	EActivation HiderActivate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos);
 };
-
 #endif
