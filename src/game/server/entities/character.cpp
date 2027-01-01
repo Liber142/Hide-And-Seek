@@ -1237,6 +1237,8 @@ void CCharacter::SnapCharacter(int SnappingClient, int MapId)
 		Character.m_Armor = Armor;
 		Character.m_TriggeredEvents = m_TriggeredEvents7;
 
+		ModifySnap(SnappingClient, Character);
+
 		Server()->SnapNewItem(MapId, Character);
 	}
 }

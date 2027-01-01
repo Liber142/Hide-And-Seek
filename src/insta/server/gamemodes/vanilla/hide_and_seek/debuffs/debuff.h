@@ -4,6 +4,11 @@
 class CCharacter;
 class CTuningParams;
 
+namespace protocol7
+{
+	struct CNetObj_Character;
+}
+
 class CBaseDebuff
 {
 public:
@@ -17,6 +22,7 @@ public:
 	virtual void ModifyTuning(CTuningParams &Tuning) const {}
 	virtual void ModifySnap(int SnappingClient, struct CNetObj_DDNetCharacter &Snap) const {}
 	virtual void ModifySnap(int SnappingClient, struct CNetObj_Character &Snap) const {}
+	virtual void ModifySnap(int SnappingClient, struct protocol7::CNetObj_Character &Snap) const {}
 
 protected:
 	CBaseDebuff(CCharacter *pCharacter, int DurationSeconds);

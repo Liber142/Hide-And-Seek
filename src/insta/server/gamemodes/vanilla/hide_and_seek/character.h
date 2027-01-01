@@ -11,6 +11,11 @@
 #include <game/server/entity.h>
 #include <game/server/save.h>
 
+namespace protocol7
+{
+	struct CNetObj_Character;
+}
+
 class CCharacter : public CEntity
 {
 #endif // IN_CLASS_CHARACTER
@@ -40,6 +45,7 @@ public:
 	void ModifyTuning(class CTuningParams &Tuning) const;
 	void ModifySnap(int SnappingClient, struct CNetObj_DDNetCharacter &Snap) const;
 	void ModifySnap(int SnappingClient, struct CNetObj_Character &Snap) const;
+	void ModifySnap(int SnappingClient, struct protocol7::CNetObj_Character &Snap) const;
 
 	int m_HideTime = 0;
 	bool m_Hidden = false;
