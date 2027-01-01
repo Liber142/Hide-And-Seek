@@ -11,6 +11,11 @@
 #include <game/server/entity.h>
 #include <game/server/save.h>
 
+namespace protocol7
+{
+	struct CNetObj_Character;
+}
+
 class CCharacter : public CEntity
 {
 #endif // IN_CLASS_CHARACTER
@@ -34,12 +39,23 @@ public:
 	void InitSkills();
 	void ClearSkills();
 
+	void AddDebuff(std::unique_ptr<class CBaseDebuff> pDebuff);
+	void TickDebuffs();
+	void ClearDebuffs();
+	void ModifyTuning(class CTuningParams &Tuning) const;
+	void ModifySnap(int SnappingClient, struct CNetObj_DDNetCharacter &Snap) const;
+	void ModifySnap(int SnappingClient, struct CNetObj_Character &Snap) const;
+	void ModifySnap(int SnappingClient, struct protocol7::CNetObj_Character &Snap) const;
+
 	int m_HideTime = 0;
 	bool m_Hidden = false;
 
 private:
 	ERole m_Role = ERole::HIDER;
 	class ISkill *m_apSkills[NUM_WEAPONS] = {nullptr};
+	std::vector<std::unique_ptr<class CBaseDebuff>> m_vpDebuffs;
+
+	void SendDebuffTuning();
 #ifndef IN_CLASS_CHARACTER
 };
 #endif

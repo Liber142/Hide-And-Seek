@@ -1,0 +1,22 @@
+#ifndef INSTA_SERVER_GAMEMODES_VANILLA_HIDE_AND_SEEK_DEBUFFS_SLOW_H
+#define INSTA_SERVER_GAMEMODES_VANILLA_HIDE_AND_SEEK_DEBUFFS_SLOW_H
+
+#include "debuff.h"
+
+#include <engine/shared/config.h>
+
+class CSlowDebuff : public CBaseDebuff
+{
+public:
+	CSlowDebuff(CCharacter *pCharacter, int DurationSeconds = g_Config.m_SvSlowDuration);
+
+	void ModifyTuning(CTuningParams &Tuning) const override;
+	void ModifySnap(int SnappingClient, CNetObj_DDNetCharacter &Snap) const override;
+
+	void Update() override;
+
+private:
+	static constexpr int SLOW_TUNE_ZONE = 255;
+};
+
+#endif

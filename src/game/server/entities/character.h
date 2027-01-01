@@ -7,7 +7,11 @@
 #include <game/server/entity.h>
 #include <game/server/save.h>
 
+#include <insta/server/gamemodes/vanilla/hide_and_seek/debuffs/debuff.h>
+
 #include <bitset>
+#include <memory>
+#include <vector>
 
 class CPlayer;
 class CGameTeams;

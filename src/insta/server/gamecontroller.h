@@ -1518,6 +1518,10 @@ public:
 	virtual int SnapGameInfoExFlags(int SnappingClient, int DDRaceFlags) { return DDRaceFlags; }
 	virtual int SnapGameInfoExFlags2(int SnappingClient, int DDRaceFlags) { return DDRaceFlags; }
 
+	// Changes the tuning of the current tune zone for one character.
+	// Used for both server physics and the tuning sent to that client.
+	virtual void ModifyCharacterTuning(class CCharacter *pChr, class CTuningParams &Tuning) {}
+
 	/*
 		Function: SnapPlayerFlags7
 			Set custom player flags for 0.7 connections.

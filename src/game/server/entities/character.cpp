@@ -1200,6 +1200,8 @@ void CCharacter::SnapCharacter(int SnappingClient, int MapId)
 		Character.m_Armor = Armor;
 		Character.m_PlayerFlags = GetPlayer()->m_PlayerFlags;
 
+		ModifySnap(SnappingClient, Character);
+
 		Server()->SnapNewItem(MapId, Character);
 	}
 	else
@@ -1234,6 +1236,8 @@ void CCharacter::SnapCharacter(int SnappingClient, int MapId)
 		Character.m_Health = Health;
 		Character.m_Armor = Armor;
 		Character.m_TriggeredEvents = m_TriggeredEvents7;
+
+		ModifySnap(SnappingClient, Character);
 
 		Server()->SnapNewItem(MapId, Character);
 	}
@@ -1412,11 +1416,11 @@ void CCharacter::Snap(int SnappingClient)
 	DDNetCharacter.m_TargetX = m_Core.m_Input.m_TargetX;
 	DDNetCharacter.m_TargetY = m_Core.m_Input.m_TargetY;
 
-	// ddnet-insta
-	GameServer()->m_pController->SnapDDNetCharacter(SnappingClient, this, &DDNetCharacter);
-
 	// OVERRIDE_NONE is the default value, the object is zeroed, so it would incorrectly become 0
 	DDNetCharacter.m_TuneZoneOverride = TuneZone::OVERRIDE_NONE;
+
+	// ddnet-insta
+	GameServer()->m_pController->SnapDDNetCharacter(SnappingClient, this, &DDNetCharacter);
 
 	Server()->SnapNewItem(TranslatedId, DDNetCharacter);
 }
@@ -2174,6 +2178,7 @@ void CCharacter::HandleTuneLayer()
 	int CurrentIndex = Collision()->GetMapIndex(m_Pos);
 	m_TuneZone = Collision()->IsTune(CurrentIndex);
 	m_Core.m_Tuning = TuningList()[m_TuneZone]; // throw tunings from specific zone into gamecore
+	GameServer()->m_pController->ModifyCharacterTuning(this, m_Core.m_Tuning); // ddnet-insta
 
 	if(m_TuneZone != m_TuneZoneOld) // don't send tunigs all the time
 	{

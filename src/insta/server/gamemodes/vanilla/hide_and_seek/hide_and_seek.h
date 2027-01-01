@@ -35,6 +35,8 @@ public:
 	bool OnFireWeapon(CCharacter &Character, int &Weapon, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
 	void HandleCharacterTiles(class CCharacter *pChr, int MapIndex) override;
 	bool ForceNetworkClipping(const CEntity *pEntity, int SnappingClient, vec2 CheckPos) override;
+	void ModifyCharacterTuning(class CCharacter *pChr, class CTuningParams &Tuning) override;
+	void SnapDDNetCharacter(int SnappingClient, CCharacter *pChr, CNetObj_DDNetCharacter *pDDNetCharacter) override;
 
 private:
 	int m_CurTime;

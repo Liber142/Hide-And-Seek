@@ -15,6 +15,8 @@ MACRO_CONFIG_INT(SvCountingTime, sv_counting_time, 20, 0, 3600, CFGFLAG_SERVER, 
 MACRO_CONFIG_INT(SvAbilityCoolDown, sv_ability_cool_down, 10, 0, 3600, CFGFLAG_SERVER, "How many time in seconds ability will be restore")
 MACRO_CONFIG_INT(SvGrenadeFreezeTime, sv_grenade_freeze_time, 3, 0, 3600, CFGFLAG_SERVER, "How many time in seconds grenade will be freeze tee")
 MACRO_CONFIG_INT(SvPickupsCooldown, sv_pickips_cooldown, 25, 0, 3600, CFGFLAG_SERVER, "Cooldown for respawn pickups")
+MACRO_CONFIG_INT(SvSlowDuration, sv_slow_duration, 3, 0, 3600, CFGFLAG_SERVER, "How many time in seconds victim will be slowed")
+MACRO_CONFIG_INT(SvBlindDuration, sv_blind_duration, 3, 0, 3600, CFGFLAG_SERVER, "How many time in seconds victim will be blinded")
 MACRO_CONFIG_STR(SvSeekerSkin, sv_seeker_skin, 64, "wartee", CFGFLAG_SERVER, "Skin name for seeker")
 MACRO_CONFIG_STR(SvHiddenSkin, sv_hidden_skin, 64, "ghost", CFGFLAG_SERVER, "Skin name for hidden player")
 
