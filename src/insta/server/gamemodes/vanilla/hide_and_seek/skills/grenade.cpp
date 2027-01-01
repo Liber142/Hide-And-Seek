@@ -21,7 +21,7 @@ CGrenadeSkill::CGrenadeSkill(CCharacter *pCharacter, int CooldownSeconds, int We
 
 CBaseSkill::EActivation CGrenadeSkill::Activate(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos)
 {
-	return EActivation::IGNORED;
+	return EActivation::REPLACE_SHOT;
 }
 
 void CGrenadeSkill::Update()

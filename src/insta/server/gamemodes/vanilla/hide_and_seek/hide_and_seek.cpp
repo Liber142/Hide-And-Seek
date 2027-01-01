@@ -1,6 +1,7 @@
 #include "hide_and_seek.h"
 
 #include "skills/grenade.h"
+#include "skills/laser.h"
 #include "skills/server_skill.h"
 #include "skills/shotgun.h"
 #include "skills/skills.h"
@@ -63,6 +64,7 @@ void CGameControllerHideAndSeek::OnCharacterSpawn(class CCharacter *pChr)
 	pChr->GiveSkill(WEAPON_HAMMER, new CHammerSkill(pChr, -1, WEAPON_HAMMER));
 	pChr->GiveSkill(WEAPON_GRENADE, new CGrenadeSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_GRENADE, 1));
 	pChr->GiveSkill(WEAPON_SHOTGUN, new CShotgunSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_SHOTGUN, 1));
+	pChr->GiveSkill(WEAPON_LASER, new CLaserSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_LASER, 1));
 
 	if(m_HideAndSeekGameState == RUNNING)
 	{

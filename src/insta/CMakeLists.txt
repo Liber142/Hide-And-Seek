@@ -263,6 +263,8 @@ function(insta_patch_server)
       gamemodes/vanilla/hide_and_seek/pickup.h
       gamemodes/vanilla/hide_and_seek/skills/grenade.cpp
       gamemodes/vanilla/hide_and_seek/skills/grenade.h
+      gamemodes/vanilla/hide_and_seek/skills/laser.cpp
+      gamemodes/vanilla/hide_and_seek/skills/laser.h
       gamemodes/vanilla/hide_and_seek/skills/server_skill.cpp
       gamemodes/vanilla/hide_and_seek/skills/server_skill.h
       gamemodes/vanilla/hide_and_seek/skills/shotgun.cpp
