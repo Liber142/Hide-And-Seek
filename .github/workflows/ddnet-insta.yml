@@ -8,7 +8,7 @@ on:
 
 jobs:
   check-docs:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
     - uses: actions/checkout@v3
       with:

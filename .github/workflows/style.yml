@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check-style:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-latest' }}
     env:
       CARGO_HTTP_MULTIPLEXING: false
     steps:
