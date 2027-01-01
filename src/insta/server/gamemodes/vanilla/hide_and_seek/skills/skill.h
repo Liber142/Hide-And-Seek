@@ -17,6 +17,7 @@ public:
 	virtual bool OnFireWeapon(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) = 0;
 	virtual void OnTick() = 0;
 	virtual bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &Character) = 0;
+	virtual bool OnLaserHit(int Bounces, int From, CCharacter *pVictim) = 0;
 
 	// hooks for every character, not only the owner of the skill
 	virtual void OnAnyCharacterSpawn(CCharacter &Character) {}
@@ -42,6 +43,7 @@ public:
 	bool OnFireWeapon(vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) final;
 	void OnTick() final;
 	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, class CCharacter &Character) override;
+	bool OnLaserHit(int Bounces, int From, CCharacter *pVictim) override;
 
 	float CooldownProgress(int Tick) const final;
 	bool IsExpired() const final;

@@ -2,6 +2,7 @@
 
 #include "skills/grenade.h"
 #include "skills/server_skill.h"
+#include "skills/shotgun.h"
 #include "skills/skills.h"
 
 #include <base/str.h>
@@ -61,17 +62,7 @@ void CGameControllerHideAndSeek::OnCharacterSpawn(class CCharacter *pChr)
 	pChr->GiveSkill(WEAPON_GUN, new CGunSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_GUN));
 	pChr->GiveSkill(WEAPON_HAMMER, new CHammerSkill(pChr, -1, WEAPON_HAMMER));
 	pChr->GiveSkill(WEAPON_GRENADE, new CGrenadeSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_GRENADE, 1));
-
-	for(CSkillSet &SkillSet : m_aSkillSets)
-		SkillSet.OnAnyCharacterSpawn(*pChr);
-
-	CPlayer *pPlayer = pChr->GetPlayer();
-	if(pPlayer && pPlayer->m_Seeker)
-	{
-		CSkillSet &SkillSet = m_aSkillSets[pPlayer->GetCid()];
-		SkillSet.Give<CShotgunSkill>(*pPlayer, WEAPON_SHOTGUN, 0);
-		pChr->GiveWeapon(WEAPON_SHOTGUN, false, -1);
-	}
+	pChr->GiveSkill(WEAPON_SHOTGUN, new CShotgunSkill(pChr, Config()->m_SvAbilityCoolDown, WEAPON_SHOTGUN, 1));
 
 	if(m_HideAndSeekGameState == RUNNING)
 	{
@@ -455,6 +446,28 @@ bool CGameControllerHideAndSeek::OnCharacterTakeDamage(
 	return ApplyForce;
 }
 
+bool CGameControllerHideAndSeek::OnLaserHit(int Bounces, int From, int Weapon, CCharacter *pVictim)
+{
+	const auto Return = [&]() {
+		return CGameControllerDDRace::OnLaserHit(Bounces, From, Weapon, pVictim);
+	};
+
+	CPlayer *pPlayerFrom = GetPlayerOrNullptr(From);
+	if(pPlayerFrom == nullptr)
+		Return();
+
+	CCharacter *pChr = pPlayerFrom->GetCharacter();
+	if(pChr == nullptr)
+		Return();
+
+	ISkill *pSkill = pChr->GetSkill(Weapon);
+
+	if(pSkill)
+		return pSkill->OnLaserHit(Bounces, From, pVictim);
+
+	return CGameControllerDDRace::OnLaserHit(Bounces, From, Weapon, pVictim);
+}
+
 void CGameControllerHideAndSeek::HandleCharacterTiles(
 	CCharacter *pChr, int MapIndex)
 {
@@ -570,21 +583,4 @@ void CGameControllerHideAndSeek::MakeRandomSeeker(int Count)
 		m_vLastSeekersIds.push_back(aPlayingIds[i]);
 	}
 }
-
-int CGameControllerHideAndSeek::OverrideTuneZone(CCharacter *pChr, int MapZone)
-{
-	for(CSkillSet &SkillSet : m_aSkillSets)
-		MapZone = SkillSet.OverrideTuneZone(*pChr, MapZone);
-
-	return CGameControllerDDRace::OverrideTuneZone(pChr, MapZone);
-}
-
-void CGameControllerHideAndSeek::SnapDDNetCharacter(int SnappingClient, CCharacter *pChr, CNetObj_DDNetCharacter *pDDNetCharacter)
-{
-	CGameControllerDDRace::SnapDDNetCharacter(SnappingClient, pChr, pDDNetCharacter);
-
-	for(CSkillSet &SkillSet : m_aSkillSets)
-		SkillSet.SnapDDNetCharacter(*pChr, *pDDNetCharacter);
-}
-
 REGISTER_GAMEMODE(hide_and_seek, CGameControllerHideAndSeek(pGameServer));
