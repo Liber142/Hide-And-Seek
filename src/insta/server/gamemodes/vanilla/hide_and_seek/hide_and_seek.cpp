@@ -531,6 +531,42 @@ int CGameControllerHideAndSeek::SnapGameInfoExFlags2(int SnappingClient, int DDR
 	return GAMEINFOFLAG2_HUD_AMMO | GAMEINFOFLAG2_HUD_HEALTH_ARMOR;
 }
 
+int CGameControllerHideAndSeek::SnapGameInfoExFlags(int SnappingClient, int DDRaceFlags)
+{
+	CPlayer *pPlayer = GetPlayerOrNullptr(SnappingClient);
+	int Flags =
+		GAMEINFOFLAG_PREDICT_VANILLA | // ddnet-insta
+		GAMEINFOFLAG_ENTITIES_VANILLA | // ddnet-insta
+		GAMEINFOFLAG_BUG_VANILLA_BOUNCE | // ddnet-insta
+		GAMEINFOFLAG_GAMETYPE_VANILLA | // ddnet-insta
+		/* GAMEINFOFLAG_TIMESCORE | */ // ddnet-insta
+		/* GAMEINFOFLAG_GAMETYPE_RACE | */ // ddnet-insta
+		/* GAMEINFOFLAG_GAMETYPE_DDRACE | */ // ddnet-insta
+		/* GAMEINFOFLAG_GAMETYPE_DDNET | */ // ddnet-insta
+		/* GAMEINFOFLAG_UNLIMITED_AMMO | */
+		GAMEINFOFLAG_RACE_RECORD_MESSAGE |
+		GAMEINFOFLAG_ALLOW_EYE_WHEEL |
+		GAMEINFOFLAG_ALLOW_HOOK_COLL | // https://github.com/ddnet-insta/ddnet-insta/issues/195
+		GAMEINFOFLAG_ALLOW_ZOOM |
+		GAMEINFOFLAG_BUG_DDRACE_GHOST |
+		/* GAMEINFOFLAG_BUG_DDRACE_INPUT | */ // https://github.com/ddnet-insta/ddnet-insta/issues/161
+		GAMEINFOFLAG_PREDICT_DDRACE |
+		GAMEINFOFLAG_PREDICT_DDRACE_TILES |
+		GAMEINFOFLAG_ENTITIES_DDNET |
+		GAMEINFOFLAG_ENTITIES_DDRACE |
+		GAMEINFOFLAG_ENTITIES_RACE |
+		GAMEINFOFLAG_RACE;
+
+	// Unsetting this alone is not enough see also `SnapPlayerTime()`
+	if(pPlayer && PlayerScoreKind(pPlayer) == EScoreKind::TIME)
+		Flags |= GAMEINFOFLAG_TIMESCORE;
+
+	if(!g_Config.m_SvAllowZoom) //ddnet-insta
+		Flags &= ~(GAMEINFOFLAG_ALLOW_ZOOM);
+
+	return Flags;
+}
+
 void CGameControllerHideAndSeek::SeekerAbility(CPlayer *pPlayer)
 {
 }

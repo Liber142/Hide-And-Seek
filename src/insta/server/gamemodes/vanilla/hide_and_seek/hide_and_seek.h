@@ -21,6 +21,7 @@ public:
 	CGameControllerHideAndSeek(CGameContext *pGameServer);
 	~CGameControllerHideAndSeek() override;
 
+	int SnapGameInfoExFlags(int SnappingClient, int DDRaceFlags) override;
 	int SnapGameInfoExFlags2(int SnappingClient, int DDRaceFlags) override;
 
 	void OnInit(bool ServerStart) override;
