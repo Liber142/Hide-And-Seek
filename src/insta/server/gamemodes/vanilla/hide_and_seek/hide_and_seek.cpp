@@ -571,6 +571,23 @@ void CGameControllerHideAndSeek::SeekerAbility(CPlayer *pPlayer)
 {
 }
 
+void CGameControllerHideAndSeek::OnPauseChatCmd(IConsole::IResult *pResult, void *pUserData)
+{
+}
+
+void CGameControllerHideAndSeek::OnSpecChatCmd(IConsole::IResult *pResult, void *pUserData)
+{
+}
+
+void CGameControllerHideAndSeek::OnKillChatCmd(IConsole::IResult *pResult, void *pUserData)
+{
+}
+
+bool CGameControllerHideAndSeek::OnKillNetMessage(int ClientId)
+{
+	return true;
+}
+
 void CGameControllerHideAndSeek::MakeRandomSeeker(int Count)
 {
 	int aPlayingIds[MAX_CLIENTS] = {-1};
@@ -621,4 +638,5 @@ void CGameControllerHideAndSeek::MakeRandomSeeker(int Count)
 		m_vLastSeekersIds.push_back(aPlayingIds[i]);
 	}
 }
+
 REGISTER_GAMEMODE(hide_and_seek, CGameControllerHideAndSeek(pGameServer));

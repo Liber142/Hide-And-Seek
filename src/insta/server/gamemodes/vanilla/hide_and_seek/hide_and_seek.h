@@ -36,6 +36,11 @@ public:
 	bool OnCharacterTakeDamage(vec2 &Force, int &Dmg, int &From, int &Weapon, CCharacter &Character) override;
 	bool OnLaserHit(int Bounces, int From, int Weapon, CCharacter *pVictim) override;
 
+	void OnPauseChatCmd(IConsole::IResult *pResult, void *pUserData) override;
+	void OnSpecChatCmd(IConsole::IResult *pResult, void *pUserData) override;
+	void OnKillChatCmd(IConsole::IResult *pResult, void *pUserData) override;
+	bool OnKillNetMessage(int ClientId) override;
+
 	bool OnFireWeapon(CCharacter &Character, int &Weapon, vec2 &Direction, vec2 &MouseTarget, vec2 &ProjStartPos) override;
 	void HandleCharacterTiles(class CCharacter *pChr, int MapIndex) override;
 	bool ForceNetworkClipping(const CEntity *pEntity, int SnappingClient, vec2 CheckPos) override;
